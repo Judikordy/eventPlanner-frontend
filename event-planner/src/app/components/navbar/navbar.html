@@ -1,0 +1,16 @@
+<nav class="bg-white shadow-md px-6 py-4 flex justify-between items-center">
+  <div class="flex items-center space-x-4 ">
+    <span class="text-xl font-bold text-blue-600">EventPlanner</span>
+    <a routerLink="/dashboard" class="text-gray-700 hover:text-blue-500 transition">Dashboard</a>
+    <a routerLink="/dashboard" class="text-gray-700 hover:text-blue-500 transition">My Events</a>
+  </div>
+
+  <div class="flex items-center space-x-4">
+    <button
+      (click)="logout()"
+      class=" text-red-500 px-3 py-1 rounded hover:bg-red-600 hover:text-white transition-all duration-300"
+    >
+      Logout
+    </button>
+  </div>
+</nav>
