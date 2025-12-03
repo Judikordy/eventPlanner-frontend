@@ -3,6 +3,14 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 import { Router } from '@angular/router';
 
+
+export interface User {
+  id: string;
+  name: string;
+  email?: string;
+  
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -12,6 +20,28 @@ export class Auth {
   constructor(private http: HttpClient,
     private router: Router
   ) {}
+
+  private STORAGE_KEY = 'myapp_user';
+
+  getCurrentUser(): User | null {
+    const raw = localStorage.getItem(this.STORAGE_KEY);
+    if (!raw) return null;
+    try {
+      return JSON.parse(raw) as User;
+    } catch {
+      return null;
+    }
+  }
+
+  getUserId(): string | null {
+    const u = this.getCurrentUser();
+    return u ? u.id : null;
+  }
+
+  getUserName(): string | null {
+    const u = this.getCurrentUser();
+    return u ? u.name : null;
+  }
 
   signup(email: string, password: string): Observable<any> {
     return this.http.post(`${this.apiUrl}/signup`, {

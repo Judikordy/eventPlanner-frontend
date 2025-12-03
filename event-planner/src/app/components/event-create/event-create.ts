@@ -30,7 +30,7 @@ export class EventCreate {
 
     this.http.post('http://localhost:3000/api/events', this.eventForm.value)
       .subscribe({
-        next: () => this.router.navigate(['/dashboard']),
+        next: () => this.router.navigate(['/events']),
         error: (err) => this.errorMessage = err.error?.message || 'Failed to create event'
       });
   }

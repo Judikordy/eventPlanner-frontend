@@ -16,4 +16,12 @@ export class Navbar {
     localStorage.clear();   
     this.router.navigate(['/login']);
   }
+
+  dashboard(){
+    this.router.navigate(['/dashboard']);
+  }
+
+  myEvents(){
+    this.router.navigate(['/events']);
+  }
 }
